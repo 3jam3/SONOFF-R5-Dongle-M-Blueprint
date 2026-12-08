@@ -37,9 +37,11 @@ This provides **18 individually configurable actions** within a single automatio
 7. Configure the actions for each button and press type.
 8. Save the automation.
 
-### Import blueprint
+## Import blueprint
 
-[Import SONOFF R5 Dongle-M MQTT Blueprint](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://github.com/3jam3/R5-MQTT-Blueprint/blob/main/blueprints/automation/sonoff_r5_dongle_m.yaml)
+Click below to open the blueprint import page in Home Assistant.
+
+**[⬇️ Import SONOFF R5 Blueprint into Home Assistant](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://github.com/3jam3/SONOFF-R5-Dongle-M-Blueprint/blob/main/sonoff_r5_dongle_mqtt.yaml)**
 
 ## Button Layout
 
