@@ -1,0 +1,311 @@
+blueprint:
+  name: Sonoff eWeLink‑Remote Gateway (Dongle‑M MQTT)
+  description: >
+    Control Home Assistant automations using eWeLink‑Remote sub‑devices 
+    connected to a Sonoff Dongle‑M via the MQTT Gateway.
+    
+    Each button supports **Single Press**, **Double Press**, and **Long Press** actions.
+  domain: automation
+  author: jam3
+  homeassistant:
+    min_version: "2026.7.0"  
+  input:
+    sonoff_remote:
+      name: SONOFF R5
+      description: Select the R5 device connected to the Dongle-M.
+      selector:
+        device:
+          integration: mqtt
+          manufacturer: SONOFF
+          model: R5
+
+    mode:
+      name: Automation mode
+      default: queued
+      selector:
+        select:
+          options:
+            - single
+            - restart
+            - queued
+            - parallel
+
+    top_left_single:
+      name: Top Left – Single Press
+      default: []
+      selector:
+        action: {}
+
+    top_left_double:
+      name: Top Left – Double Press
+      default: []
+      selector:
+        action: {}
+
+    top_left_long:
+      name: Top Left – Long Press
+      default: []
+      selector:
+        action: {}
+
+    top_center_single:
+      name: Top Center – Single Press
+      default: []
+      selector:
+        action: {}
+
+    top_center_double:
+      name: Top Center – Double Press
+      default: []
+      selector:
+        action: {}
+
+    top_center_long:
+      name: Top Center – Long Press
+      default: []
+      selector:
+        action: {}
+
+    top_right_single:
+      name: Top Right – Single Press
+      default: []
+      selector:
+        action: {}
+
+    top_right_double:
+      name: Top Right – Double Press
+      default: []
+      selector:
+        action: {}
+
+    top_right_long:
+      name: Top Right – Long Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_left_single:
+      name: Bottom Left – Single Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_left_double:
+      name: Bottom Left – Double Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_left_long:
+      name: Bottom Left – Long Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_center_single:
+      name: Bottom Center – Single Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_center_double:
+      name: Bottom Center – Double Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_center_long:
+      name: Bottom Center – Long Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_right_single:
+      name: Bottom Right – Single Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_right_double:
+      name: Bottom Right – Double Press
+      default: []
+      selector:
+        action: {}
+
+    bottom_right_long:
+      name: Bottom Right – Long Press
+      default: []
+      selector:
+        action: {}
+
+mode: !input mode
+
+triggers:
+  - id: single
+    trigger: event.received
+    target:
+      device_id: !input sonoff_remote
+    options:
+      event_type:
+        - Single press
+
+  - id: double
+    trigger: event.received
+    target:
+      device_id: !input sonoff_remote
+    options:
+      event_type:
+        - Double press
+
+  - id: long
+    trigger: event.received
+    target:
+      device_id: !input sonoff_remote
+    options:
+      event_type:
+        - Long press
+
+conditions: []
+
+actions:
+  - delay:
+      milliseconds: 200
+
+  - condition: template
+    value_template: >
+      {{ this.attributes.last_triggered is none or
+         (now() - this.attributes.last_triggered).total_seconds() > 1 }}
+
+  - choose:
+
+      # Top Left
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'single' and
+                 trigger.to_state.name.endswith('Top Left') }}
+        sequence: !input top_left_single
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'double' and
+                 trigger.to_state.name.endswith('Top Left') }}
+        sequence: !input top_left_double
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'long' and
+                 trigger.to_state.name.endswith('Top Left') }}
+        sequence: !input top_left_long
+
+      # Top Center
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'single' and
+                 trigger.to_state.name.endswith('Top Center') }}
+        sequence: !input top_center_single
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'double' and
+                 trigger.to_state.name.endswith('Top Center') }}
+        sequence: !input top_center_double
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'long' and
+                 trigger.to_state.name.endswith('Top Center') }}
+        sequence: !input top_center_long
+
+      # Top Right
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'single' and
+                 trigger.to_state.name.endswith('Top Right') }}
+        sequence: !input top_right_single
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'double' and
+                 trigger.to_state.name.endswith('Top Right') }}
+        sequence: !input top_right_double
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'long' and
+                 trigger.to_state.name.endswith('Top Right') }}
+        sequence: !input top_right_long
+
+      # Bottom Left
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'single' and
+                 trigger.to_state.name.endswith('Bottom Left') }}
+        sequence: !input bottom_left_single
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'double' and
+                 trigger.to_state.name.endswith('Bottom Left') }}
+        sequence: !input bottom_left_double
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'long' and
+                 trigger.to_state.name.endswith('Bottom Left') }}
+        sequence: !input bottom_left_long
+
+      # Bottom Center
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'single' and
+                 trigger.to_state.name.endswith('Bottom Center') }}
+        sequence: !input bottom_center_single
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'double' and
+                 trigger.to_state.name.endswith('Bottom Center') }}
+        sequence: !input bottom_center_double
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'long' and
+                 trigger.to_state.name.endswith('Bottom Center') }}
+        sequence: !input bottom_center_long
+
+      # Bottom Right
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'single' and
+                 trigger.to_state.name.endswith('Bottom Right') }}
+        sequence: !input bottom_right_single
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'double' and
+                 trigger.to_state.name.endswith('Bottom Right') }}
+        sequence: !input bottom_right_double
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'long' and
+                 trigger.to_state.name.endswith('Bottom Right') }}
+        sequence: !input bottom_right_long
